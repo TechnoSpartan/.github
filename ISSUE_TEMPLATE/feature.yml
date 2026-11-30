@@ -1,0 +1,110 @@
+name: "SDD: funcionalidad"
+description: "Definir una funcionalidad pequeña, verificable y lista para un agente."
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Crea una issue por cambio pequeño y con un único resultado observable.
+        Puedes indicar «Pendiente» al crearla, pero no la asignes a un agente hasta resolverlo.
+  - type: input
+    id: outcome
+    attributes:
+      label: Resultado y motivo
+      description: Indica qué cambia, para quién y por qué, en una o dos frases.
+      placeholder: "El usuario puede ... para ..."
+    validations:
+      required: true
+  - type: input
+    id: phase
+    attributes:
+      label: Fase
+      description: Nombre o número de la fase del proyecto.
+      placeholder: "Fase 1 - Fundamentos"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridad
+      options:
+        - "P0 - Bloqueante"
+        - "P1 - Alta"
+        - "P2 - Media"
+        - "P3 - Baja"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance y límites
+      description: Indica qué incluye y qué queda explícitamente fuera. Divide la issue si requiere cambios independientes.
+      placeholder: |
+        Incluye:
+        - ...
+        Fuera de alcance:
+        - ...
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto, archivos y restricciones
+      description: Aporta rutas concretas, referencias, contratos existentes y restricciones técnicas o de seguridad. Distingue rutas existentes de nuevas.
+      placeholder: |
+        Archivos existentes:
+        - ...
+        Archivos nuevos previstos:
+        - Ninguno
+        Restricciones:
+        - ...
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias y decisiones pendientes
+      description: Enlaza las issues previas y especifica si deben estar completadas. Escribe «Ninguna» si no hay dependencias ni decisiones pendientes.
+      placeholder: "Bloqueada por #123; decisión pendiente: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Usa identificadores AC-1, AC-2, etc. Describe entradas, condiciones y resultados observables, incluidos errores y límites pertinentes.
+      placeholder: |
+        AC-1: Dado ..., cuando ..., entonces ...
+        AC-2: Dado ..., cuando ..., entonces ...
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Especificación de pruebas
+      description: Relaciona cada prueba con sus criterios AC. Indica datos, resultado esperado y tipo o ubicación de prueba; incluye casos negativos relevantes.
+      placeholder: |
+        T-1 (AC-1): Con ..., verificar ...; resultado esperado: ...
+        T-2 (AC-2): Con ..., verificar ...; resultado esperado: ...
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Preparación y comandos de verificación
+      description: Indica requisitos, datos de prueba y comandos ejecutables desde la raíz del repositorio. Señala las comprobaciones manuales y su resultado esperado.
+      placeholder: |
+        Preparación: ...
+        Comandos:
+        - ...
+        Comprobaciones manuales: Ninguna
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Instrucciones y condición de parada
+      description: Especifica decisiones ya tomadas y qué debe hacer el agente si encuentra ambigüedad, una dependencia no resuelta o una prueba imposible de ejecutar.
+      placeholder: "No ampliar el alcance. Si falta información, detenerse e informar de la pregunta o bloqueo."
+    validations:
+      required: true

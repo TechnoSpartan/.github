@@ -1,0 +1,120 @@
+name: "SDD: corrección de error"
+description: "Definir un error reproducible con criterios y pruebas de regresión."
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe un solo error y aporta una reproducción verificable.
+        Puedes indicar «Pendiente» al crear la issue, pero no la asignes hasta resolverlo.
+  - type: input
+    id: summary
+    attributes:
+      label: Error e impacto
+      description: Resume el problema, a quién afecta y bajo qué condición.
+      placeholder: "Al ..., ocurre ..., lo que impide ..."
+    validations:
+      required: true
+  - type: input
+    id: phase
+    attributes:
+      label: Fase
+      description: Nombre o número de la fase del proyecto.
+      placeholder: "Fase 1 - Fundamentos"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridad
+      options:
+        - "P0 - Bloqueante"
+        - "P1 - Alta"
+        - "P2 - Media"
+        - "P3 - Baja"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Entorno y pasos de reproducción
+      description: Incluye versión, configuración, datos de ejemplo no sensibles, precondiciones y pasos numerados. Añade evidencias relevantes sin secretos.
+      placeholder: |
+        Entorno:
+        Datos y precondiciones:
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Comportamiento actual y esperado
+      description: Describe por separado el resultado observado y el resultado correcto.
+      placeholder: |
+        Actual:
+        Esperado:
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance, contexto y restricciones
+      description: Indica archivos o componentes conocidos, referencias y límites. No presentes una causa supuesta como un hecho.
+      placeholder: |
+        Archivos existentes:
+        - ...
+        Fuera de alcance:
+        - ...
+        Restricciones:
+        - ...
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias y decisiones pendientes
+      description: Enlaza las issues previas y especifica si deben estar completadas. Escribe «Ninguna» si no hay dependencias ni decisiones pendientes.
+      placeholder: "Bloqueada por #123; decisión pendiente: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Usa AC-1, AC-2, etc. Incluye la corrección del caso reproducido y los comportamientos existentes que no deben romperse.
+      placeholder: |
+        AC-1: Dado ..., cuando ..., entonces ...
+        AC-2: Dado ..., cuando ..., entonces ...
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Pruebas de regresión
+      description: Relaciona cada prueba con sus criterios AC. Incluye datos, resultado esperado y tipo o ubicación de prueba, además de casos negativos relevantes.
+      placeholder: |
+        T-1 (AC-1): Reproducir ...; resultado esperado: ...
+        T-2 (AC-2): Verificar ...; resultado esperado: ...
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Preparación y comandos de verificación
+      description: Indica requisitos, datos de prueba y comandos ejecutables desde la raíz. Señala las comprobaciones manuales y su resultado esperado.
+      placeholder: |
+        Preparación: ...
+        Comandos:
+        - ...
+        Comprobaciones manuales: Ninguna
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Instrucciones y condición de parada
+      description: Indica qué debe hacer el agente si no reproduce el error, falta información o no puede ejecutar una prueba.
+      placeholder: "No ampliar el alcance. Si no se reproduce, detenerse e informar del entorno y los pasos probados."
+    validations:
+      required: true

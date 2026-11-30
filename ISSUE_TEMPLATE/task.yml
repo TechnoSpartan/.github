@@ -1,0 +1,110 @@
+name: "SDD: tarea técnica"
+description: "Definir un cambio técnico pequeño con resultados y pruebas verificables."
+title: "[Tarea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Utiliza esta plantilla para un cambio técnico que no encaje como funcionalidad o corrección.
+        Puedes indicar «Pendiente» al crear la issue, pero no la asignes hasta resolverlo.
+  - type: input
+    id: outcome
+    attributes:
+      label: Resultado y motivo
+      description: Describe el resultado técnico concreto y su propósito.
+      placeholder: "Configurar ... para ..."
+    validations:
+      required: true
+  - type: input
+    id: phase
+    attributes:
+      label: Fase
+      description: Nombre o número de la fase del proyecto.
+      placeholder: "Fase 1 - Fundamentos"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridad
+      options:
+        - "P0 - Bloqueante"
+        - "P1 - Alta"
+        - "P2 - Media"
+        - "P3 - Baja"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance y límites
+      description: Indica qué incluye y qué queda fuera. Divide la issue si requiere cambios independientes.
+      placeholder: |
+        Incluye:
+        - ...
+        Fuera de alcance:
+        - ...
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto, archivos y restricciones
+      description: Aporta rutas concretas, referencias, decisiones tomadas y restricciones. Distingue archivos existentes de nuevos.
+      placeholder: |
+        Archivos existentes:
+        - ...
+        Archivos nuevos previstos:
+        - Ninguno
+        Restricciones:
+        - ...
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias y decisiones pendientes
+      description: Enlaza las issues previas y especifica si deben estar completadas. Escribe «Ninguna» si no hay dependencias ni decisiones pendientes.
+      placeholder: "Bloqueada por #123; decisión pendiente: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Usa AC-1, AC-2, etc. Define resultados observables y verificables, incluidos errores y límites pertinentes.
+      placeholder: |
+        AC-1: Dado ..., cuando ..., entonces ...
+        AC-2: Dado ..., cuando ..., entonces ...
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Especificación de pruebas
+      description: Relaciona cada prueba con sus criterios AC. Incluye datos, resultado esperado y tipo o ubicación de prueba; identifica los casos manuales si no pueden automatizarse.
+      placeholder: |
+        T-1 (AC-1): Con ..., verificar ...; resultado esperado: ...
+        T-2 (AC-2): Con ..., verificar ...; resultado esperado: ...
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Preparación y comandos de verificación
+      description: Indica requisitos, datos de prueba y comandos ejecutables desde la raíz. Señala las comprobaciones manuales y su resultado esperado.
+      placeholder: |
+        Preparación: ...
+        Comandos:
+        - ...
+        Comprobaciones manuales: Ninguna
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Instrucciones y condición de parada
+      description: Indica qué debe hacer el agente ante ambigüedades, dependencias sin resolver o pruebas imposibles de ejecutar.
+      placeholder: "No ampliar el alcance. Si falta información, detenerse e informar de la pregunta o bloqueo."
+    validations:
+      required: true
